@@ -1,0 +1,103 @@
+{
+  "_comment": "40 từ cho demo 'hỏi thăm và khám bệnh', lấy từ ViSign-V1 (CC BY 4.0). Đổi từ rồi chạy scripts/prepare_visign.py.",
+  "min_samples_per_class_recommended": 20,
+  "groups": {
+    "Giao tiếp": [
+      "xin chào",
+      "tạm biệt",
+      "cảm ơn",
+      "xin lỗi",
+      "làm ơn",
+      "có",
+      "không",
+      "không biết"
+    ],
+    "Người": [
+      "tôi",
+      "bạn",
+      "bác sĩ",
+      "mẹ",
+      "bố",
+      "gia đình"
+    ],
+    "Triệu chứng": [
+      "đau",
+      "sốt",
+      "bệnh",
+      "chóng mặt",
+      "mệt mỏi",
+      "ngứa",
+      "chảy máu",
+      "bỏng",
+      "gãy",
+      "ngất"
+    ],
+    "Cơ thể": [
+      "đầu",
+      "bụng",
+      "ngực",
+      "cổ",
+      "tay",
+      "chân"
+    ],
+    "Y tế": [
+      "bệnh viện",
+      "thuốc",
+      "xe cứu thương",
+      "giúp đỡ",
+      "tai nạn",
+      "khẩn cấp"
+    ],
+    "Hỏi": [
+      "ở đâu",
+      "bao nhiêu",
+      "khi nào",
+      "cái gì"
+    ]
+  },
+  "visign_folders": {
+    "cảm ơn": "CÁM_ƠN"
+  },
+  "words": [
+    "xin chào",
+    "tạm biệt",
+    "cảm ơn",
+    "xin lỗi",
+    "làm ơn",
+    "có",
+    "không",
+    "không biết",
+    "tôi",
+    "bạn",
+    "bác sĩ",
+    "mẹ",
+    "bố",
+    "gia đình",
+    "đau",
+    "sốt",
+    "bệnh",
+    "chóng mặt",
+    "mệt mỏi",
+    "ngứa",
+    "chảy máu",
+    "bỏng",
+    "gãy",
+    "ngất",
+    "đầu",
+    "bụng",
+    "ngực",
+    "cổ",
+    "tay",
+    "chân",
+    "bệnh viện",
+    "thuốc",
+    "xe cứu thương",
+    "giúp đỡ",
+    "tai nạn",
+    "khẩn cấp",
+    "ở đâu",
+    "bao nhiêu",
+    "khi nào",
+    "cái gì"
+  ]
+}

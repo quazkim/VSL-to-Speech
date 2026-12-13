@@ -1,0 +1,12 @@
+mediapipe==0.10.32
+opencv-python
+torch
+numpy
+scikit-learn
+matplotlib
+gTTS
+playsound==1.2.2; sys_platform != "darwin"
+requests
+fastapi
+uvicorn
+python-multipart

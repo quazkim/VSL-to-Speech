@@ -1,0 +1,29 @@
+# Môi trường và file hệ thống
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.claude/
+.impeccable/
+
+# Dữ liệu (rất lớn; tải lại bằng scripts/)
+data/
+*.mp4
+*.npy
+*.zip
+
+# Model đã tải hoặc đã train
+models/*.task
+models/*.pt
+
+# Repo của người khác, không có LICENSE
+external/
+
+# Thử nghiệm trọng số QIPEDC đã bỏ
+scripts/qipedc_model.py
+scripts/extract_qipedc_format.py
+scripts/finetune_qipedc.py
+
+# Ghi chú cá nhân (có thông tin trường lớp). Xoá dòng này nếu muốn đưa lên.
+CLAUDE.md

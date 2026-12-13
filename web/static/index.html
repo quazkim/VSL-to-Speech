@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSL: Ký hiệu ⇄ Giọng nói</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>VSL <span>Ký hiệu ⇄ Giọng nói</span></h1>
+      <p>Hỏi thăm và khám bệnh bằng ngôn ngữ ký hiệu Việt Nam</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" role="tablist" aria-label="Chiều chuyển đổi">
+      <button role="tab" id="tab-sign" aria-controls="panel-sign" aria-selected="true">Ký → Nói</button>
+      <button role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1">Nói → Ký</button>
+    </div>
+
+    <p id="model-warning" class="alert warning" hidden>Model chưa train xong nên chưa nhận diện được ký hiệu. Chiều “Nói → Ký” vẫn dùng được.</p>
+
+    <section id="panel-sign" role="tabpanel" aria-labelledby="tab-sign" class="grid">
+      <div class="card">
+        <div class="stage">
+          <video id="camera" autoplay playsinline muted></video>
+          <p id="camera-empty">Camera đang tắt</p>
+          <p id="countdown" aria-hidden="true" hidden></p>
+          <p id="rec-badge" hidden>● Đang ghi</p>
+        </div>
+        <div class="row">
+          <button id="camera-button" class="button secondary">Bật camera</button>
+          <button id="record-button" class="button primary" disabled>Bắt đầu ký</button>
+        </div>
+        <p class="hint">Đứng sao cho thấy đầu, hai vai và hai tay. Phím <kbd>Space</kbd> để bắt đầu hoặc dừng. Mỗi lần ký một từ.</p>
+      </div>
+
+      <div class="card">
+        <h2>Kết quả</h2>
+        <p id="sign-status" class="status" aria-live="polite">Bật camera rồi ký một từ.</p>
+        <div id="candidates" class="chips"></div>
+
+        <h3>Câu đang ghép</h3>
+        <ol id="sentence" class="chips"></ol>
+        <p id="sentence-empty" class="hint">Chưa có từ nào.</p>
+        <div class="row">
+          <button id="speak-sentence" class="button primary" disabled>Đọc cả câu</button>
+          <button id="undo-word" class="button secondary" disabled>Bỏ từ cuối</button>
+          <button id="clear-sentence" class="button text" disabled>Xoá hết</button>
+        </div>
+        <label class="check"><input type="checkbox" id="auto-speak" checked> Đọc ngay từng từ nhận được</label>
+      </div>
+    </section>
+
+    <section id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="grid" hidden>
+      <div class="card">
+        <form id="translate-form">
+          <label for="text-input">Câu cần chuyển thành ký hiệu</label>
+          <textarea id="text-input" rows="3" maxlength="500" placeholder="Ví dụ: Bạn đau ở đâu?" required></textarea>
+          <div class="row">
+            <button type="submit" class="button primary">Xem ký hiệu</button>
+            <button type="button" id="mic-button" class="button secondary">Nói vào micro</button>
+          </div>
+          <p id="mic-hint" class="hint">Trình duyệt nhận giọng nói và có thể gửi âm thanh tới máy chủ của hãng trình duyệt.</p>
+        </form>
+        <p id="text-status" class="status" aria-live="polite"></p>
+        <ol id="parts" class="chips"></ol>
+      </div>
+
+      <div class="card">
+        <h2 id="player-title">Video ký hiệu</h2>
+        <div class="stage">
+          <video id="player" playsinline muted controls></video>
+          <p id="player-empty">Nhập câu hoặc chọn một từ bên dưới</p>
+        </div>
+        <div class="row">
+          <button id="replay-button" class="button secondary" disabled>Phát lại</button>
+          <label class="inline">Tốc độ
+            <select id="speed">
+              <option value="0.5">Chậm</option>
+              <option value="0.75">Hơi chậm</option>
+              <option value="1" selected>Bình thường</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card vocab" aria-labelledby="vocab-title">
+      <h2 id="vocab-title">Từ vựng</h2>
+      <p class="hint">Chọn một từ để xem cách ký, rồi ký theo trước camera.</p>
+      <div id="vocab-groups"></div>
+    </section>
+  </main>
+
+  <footer class="container">Video mẫu: <a href="https://zenodo.org/records/23457803" rel="noreferrer" target="_blank">ViSign-V1</a> (PTIT, CC BY 4.0).</footer>
+  <script src="app.js"></script>
+</body>
+</html>
